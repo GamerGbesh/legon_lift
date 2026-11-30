@@ -2207,6 +2207,9 @@ class SessionPlayerController extends ChangeNotifier {
     await _guarded('milestones', _milestones.evaluateNow);
     await _guarded('alarm', _restAlarm.cancel);
     await _guarded('wakelock', _wakelock.disable);
+    // Next up, the week, history and Today reloaded when the session was saved, before the
+    // rotation moved: tell them again now that every step above is stored.
+    _sessions.notifyChanged();
     _status = PlayerStatus.completed;
     _notify();
   }

@@ -213,7 +213,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                     children: [
                       StatTile(label: 'Time', value: Fmt.minutes(minutes)),
                       StatTile(label: 'Sets', value: '$workSets'),
-                      StatTile(label: 'Volume', value: Fmt.weight(s.totalVolumeKg, maxDecimals: 0)),
+                      StatTile(label: 'Total lifted', value: Fmt.weight(s.totalVolumeKg, maxDecimals: 0)),
                       StatTile(label: 'Exercises', value: '$exercises'),
                     ],
                   ),
@@ -225,11 +225,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                         leading: Icon(Icons.emoji_events, color: t.secondary),
                         title: Text(b.exercise.name, style: AppText.bodyStrong.copyWith(color: t.onSurface)),
                         subtitle: Text(
-                          switch (b.record.type) {
-                            PrType.e1rm => 'Estimated best single: ${Fmt.weight(b.record.value)}',
-                            PrType.maxWeight => 'Heaviest weight: ${Fmt.weight(b.record.value)}',
-                            PrType.bestVolume => 'Most work in one set: ${Fmt.weight(b.record.value, maxDecimals: 0)}',
-                          },
+                          bestText(s, b.record, b.exercise),
                           style: AppText.label.copyWith(color: t.muted),
                         ),
                       ),
@@ -350,4 +346,27 @@ class _NextTimeRow extends StatelessWidget {
       ),
     );
   }
+}
+
+/// What a new best means, starting from the set itself so a weight x reps total or an estimate
+/// is not mistaken for the weight on the machine:
+/// "Best set: 27 kg × 12 reps (324 kg lifted)", "Heaviest yet: 30 kg × 8 reps",
+/// "32 kg × 10 reps: about 43 kg for 1 rep" (per dumbbell for dumbbell work, like the log).
+@visibleForTesting
+String bestText(Session s, PersonalRecord r, [Exercise? ex]) {
+  SetLog? set;
+  for (final x in s.allSets) {
+    if (x.id == r.setLogId) set = x;
+  }
+  final dumbbells = ex?.loadType == LoadType.dumbbell ? (ex?.dumbbellCount ?? 1) : 1;
+  final single = Fmt.weight(r.value / dumbbells, maxDecimals: 0) + (dumbbells > 1 ? ' each' : '');
+  final done = set == null ? null : '${Fmt.weight(set.weightKg)} × ${set.reps} reps';
+  return switch (r.type) {
+    PrType.bestVolume =>
+      done == null
+          ? 'Most lifted in one set: ${Fmt.weight(r.value, maxDecimals: 0)} (weight × reps)'
+          : 'Best set: $done (${Fmt.weight(r.value, maxDecimals: 0)} lifted)',
+    PrType.maxWeight => 'Heaviest yet: ${done ?? Fmt.weight(r.value)}',
+    PrType.e1rm => done == null ? 'Could lift about $single for 1 rep' : '$done: about $single for 1 rep',
+  };
 }

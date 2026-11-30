@@ -255,7 +255,7 @@ class _SessionBody extends StatelessWidget {
           children: [
             _Tag(text: 'Week ${session.trainingWeek}'),
             _Tag(text: '$workingSets working ${workingSets == 1 ? 'set' : 'sets'}'),
-            _Tag(text: 'Volume ${Fmt.weight(session.totalVolumeKg, useLb: useLb, maxDecimals: 0)}'),
+            _Tag(text: 'Total lifted ${Fmt.weight(session.totalVolumeKg, useLb: useLb, maxDecimals: 0)}'),
             if (session.isDeload) const _Tag(text: 'Easy week'),
             if (session.hotDay) const _Tag(text: 'Hot day'),
             if (session.feeling != null) _Tag(text: 'Felt ${session.feeling}/5'),

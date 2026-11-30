@@ -591,6 +591,16 @@ void main() {
       expect(h.app.restAlarm.isScheduled, isFalse);
     });
 
+    test('after finishing, the program store shows the next day (no stale "Up next")', () async {
+      h = await PlayerHarness.start(plan: Plans.firstMain(1));
+      expect(h.programStore.active!.nextDayId, 'push');
+      final c = await h.open();
+      await c.logSet();
+      await c.endWorkout(save: true);
+      await pumpEventQueue();
+      expect(h.programStore.active!.nextDayId, 'pull');
+    });
+
     test('untouched exercises are skipped for lack of time', () async {
       h = await PlayerHarness.start(plan: Plans.firstMain(2));
       final c = await h.open();

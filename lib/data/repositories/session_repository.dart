@@ -85,6 +85,11 @@ abstract class SessionRepository {
 
   /// Fires after any write.
   Stream<void> get changes;
+
+  /// Fires [changes] without a write: finishing a workout saves the session first and only then
+  /// updates the rotation, progress and records, so listeners that reloaded on the save must
+  /// reload again once those are done.
+  void notifyChanged();
 }
 
 /// [SessionRepository] on `sessions`, `session_exercises` and `set_logs`.
@@ -108,6 +113,9 @@ class SqfliteSessionRepository implements SessionRepository {
 
   @override
   Stream<void> get changes => _changes.stream;
+
+  @override
+  void notifyChanged() => _changed();
 
   // -- reading ---------------------------------------------------------------------------------
 

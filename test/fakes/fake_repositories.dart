@@ -151,6 +151,9 @@ class FakeSessionRepository implements SessionRepository {
   @override
   Stream<void> get changes => _changes.stream;
 
+  @override
+  void notifyChanged() => _changed();
+
   double _setVolume(SetLog s) {
     if (!s.countsAsWork) return 0;
     final ex = catalog?.tryExercise(s.exerciseId);
