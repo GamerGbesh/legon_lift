@@ -142,6 +142,28 @@ void main() {
       expect(app.notifications.workoutBodies[3], 'Pull day today. Pack 1 L of water.');
     });
 
+    test('a workout done before the reminder time moves the reminders on by itself', () async {
+      final (app, store, program, _) = await build(seeded: true);
+      // Mon 09:00, reminders at 16:00, Push done at 08:00 this morning.
+      app.clock.set(DateTime(2026, 11, 16, 9));
+      final sample = app.sessions.sessions.values.firstWhere((s) => s.dayId == 'push');
+      app.sessions.seed(sample.copyWith(
+        id: 'early-push',
+        startedAt: DateTime(2026, 11, 16, 7),
+        endedAt: () => DateTime(2026, 11, 16, 8),
+      ));
+      await app.programs.advanceAfter(program.active!.id, 'push');
+      await program.load();
+      await pumpEventQueue();
+
+      // Today is done: Pull is the next reminder (Wednesday), not this afternoon's.
+      expect(app.notifications.workoutBodies, {
+        1: 'Push day today. Pack 1 L of water.',
+        3: 'Pull day today. Pack 1 L of water.',
+        5: 'Legs day today. Pack 1 L of water.',
+      });
+    });
+
     test('syncReminders skips unchanged reminders and follows setting changes', () async {
       final (app, store, _, settings) = await build(seeded: true);
       await store.syncReminders();

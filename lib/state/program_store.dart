@@ -85,8 +85,12 @@ class ProgramStore extends ChangeNotifier {
   List<ProgramOverride> _overrides = const [];
   int _completedNonDeload = 0;
   int _completedSessions = 0;
+  DateTime? _lastCompletedAt;
 
   ActiveProgram? get active => _active;
+
+  /// When the most recent completed workout (of any program) ended; null before the first.
+  DateTime? get lastCompletedAt => _lastCompletedAt;
 
   ProgramTemplate? get template {
     final a = _active;
@@ -139,6 +143,7 @@ class ProgramStore extends ChangeNotifier {
     _overrides = a == null ? const [] : await _programs.overrides(a.id);
     _completedNonDeload = a == null ? 0 : await _sessions.countCompleted(programId: a.id);
     _completedSessions = (await _sessions.listCompleted()).length;
+    _lastCompletedAt = await _sessions.lastCompletedAt();
     notifyListeners();
   }
 

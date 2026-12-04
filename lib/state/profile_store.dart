@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 
 import '../core/clock.dart';
@@ -23,7 +25,18 @@ class ProfileStore extends ChangeNotifier {
     this._clock = const SystemClock(),
     UserProfile? initial,
   })  : _repository = settingsRepository,
-        _profile = initial;
+        _profile = initial {
+    // A finished workout moves the rotation: the reminder texts name the next day, so follow it.
+    _programStore.addListener(_onProgramChanged);
+  }
+
+  void _onProgramChanged() => unawaited(syncReminders());
+
+  @override
+  void dispose() {
+    _programStore.removeListener(_onProgramChanged);
+    super.dispose();
+  }
 
   final SettingsRepository _repository;
   final ProgramRepository _programs;
@@ -109,8 +122,17 @@ class ProfileStore extends ChangeNotifier {
 
   /// Brings the scheduled reminders in line with the current profile, settings and program.
   /// Does nothing when nothing changed since the last call (unless [force]). Called at launch,
-  /// on resume, after onboarding and after reminder settings change. Never throws.
-  Future<void> syncReminders({bool force = false}) async {
+  /// on resume, after onboarding, after reminder settings change and whenever the program
+  /// reloads (a finished workout). Calls run one after another. Never throws.
+  Future<void> syncReminders({bool force = false}) {
+    final next = (_syncing ?? Future<void>.value()).then((_) => _sync(force: force));
+    _syncing = next;
+    return next;
+  }
+
+  Future<void>? _syncing;
+
+  Future<void> _sync({required bool force}) async {
     try {
       final p = _profile;
       if (p == null) {
@@ -152,9 +174,13 @@ class ProfileStore extends ChangeNotifier {
     final template = _programStore.template;
     if (days.isEmpty || active == null || template == null || days.length != active.dayOrder.length) return generic;
 
-    // The first workout weekday whose reminder is still ahead (today counts until its time).
+    // The first workout weekday whose reminder is still ahead. Today counts until its reminder
+    // time, unless a workout is already done today (an early session must not leave today's
+    // reminder naming the day after, and every later weekday one day behind).
     final now = _clock.now();
-    final passedToday = s.reminderTime == null || !_isBefore(now, s.reminderTime!);
+    final last = _programStore.lastCompletedAt;
+    final trainedToday = last != null && Fmt.dateKey(last) == Fmt.dateKey(now);
+    final passedToday = trainedToday || s.reminderTime == null || !_isBefore(now, s.reminderTime!);
     var start = days.indexWhere((d) => d > now.weekday || (d == now.weekday && !passedToday));
     if (start < 0) start = 0;
 
