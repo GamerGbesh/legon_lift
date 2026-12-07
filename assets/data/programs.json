@@ -30,7 +30,7 @@
   }
  },
  "equipmentAssumptions": {
-  "noRack": "No squat rack / bench uprights listed: barbell squat and bench default to the Smith machine. Barbell lifts used are floor-started (RDL, bent-over row).",
+  "squatRack": "The gym has a squat rack (confirmed by the user). The Smith squat is the main squat in Phase 2; the barbell back squat replaces it from Phase 3, with the Smith squat as its first substitute. No bench uprights are confirmed, so barbell bench stays off by default. RDL and bent-over row start from the floor.",
   "ankleMachine": "Resolved by the user (docs/research/USER_NOTES.md): the 'ankle machine' is a calf raise machine. machine_calf_raise is the default calf exercise, but every calf slot is optional and leg_press_calf_raise is its first substitute, so nothing breaks if the machine turns out to be something else (untick it in Settings > Equipment). No ankle strap is confirmed, so ankle-strap exercises (cable_glute_kickback) are never defaults.",
   "legCurlType": "Unknown (seated or lying). Default seated_leg_curl; Settings > Equipment can switch every seated_leg_curl slot to lying_leg_curl.",
   "noPullupBarKettlebellEzBarBands": true
@@ -2112,6 +2112,7 @@
            "substitutions": [
             "leg_press",
             "dumbbell_goblet_squat",
+            "barbell_back_squat",
             "goblet_box_squat"
            ],
            "notes": "NEW. Feet slightly in front of the bar, shoulder-width. Set safety stops just below your lowest depth. Squat to a depth you control with a flat back (aim thighs ~parallel)."
@@ -2358,7 +2359,7 @@
       11,
       12
      ],
-     "goal": "Free-weight barbell work (RDL, row), heavier main lifts (5-8 reps), push close to failure on safe exercises.",
+     "goal": "Free-weight barbell work (back squat, RDL, row), heavier main lifts (5-8 reps), push close to failure on safe exercises.",
      "rirWeekOffsets": {
       "9": 0,
       "10": 0,
@@ -3252,7 +3253,7 @@
          "restBetweenRoundsSeconds": null,
          "items": [
           {
-           "exerciseId": "smith_machine_squat",
+           "exerciseId": "barbell_back_squat",
            "sets": 3,
            "repRange": [
             5,
@@ -3268,11 +3269,11 @@
            "optional": false,
            "test": null,
            "substitutions": [
+            "smith_machine_squat",
             "leg_press",
-            "dumbbell_goblet_squat",
-            "goblet_box_squat"
+            "dumbbell_goblet_squat"
            ],
-           "notes": "Heavier."
+           "notes": "NEW in Phase 3: barbell back squat in the squat rack. Set the safety arms just below your lowest depth before every set. First session: start around 80% of your Smith squat weight."
           },
           {
            "exerciseId": "barbell_romanian_deadlift",
@@ -4278,7 +4279,7 @@
          "restBetweenRoundsSeconds": null,
          "items": [
           {
-           "exerciseId": "smith_machine_squat",
+           "exerciseId": "barbell_back_squat",
            "sets": 2,
            "repRange": [
             5,
@@ -4294,11 +4295,11 @@
            "optional": false,
            "test": null,
            "substitutions": [
+            "smith_machine_squat",
             "leg_press",
-            "dumbbell_goblet_squat",
-            "goblet_box_squat"
+            "dumbbell_goblet_squat"
            ],
-           "notes": "DELOAD: ~90% of last working weight, stop with 4+ reps left. Heavier."
+           "notes": "DELOAD: ~90% of last working weight, stop with 4+ reps left. Safety arms set."
           },
           {
            "exerciseId": "barbell_romanian_deadlift",
@@ -5281,7 +5282,7 @@
          "restBetweenRoundsSeconds": null,
          "items": [
           {
-           "exerciseId": "smith_machine_squat",
+           "exerciseId": "barbell_back_squat",
            "sets": 1,
            "repRange": [
             3,
@@ -5297,9 +5298,9 @@
            "optional": false,
            "test": "rir1_rep_test",
            "substitutions": [
+            "smith_machine_squat",
             "leg_press",
-            "dumbbell_goblet_squat",
-            "goblet_box_squat"
+            "dumbbell_goblet_squat"
            ],
            "notes": "TEST: after normal warm-up sets, use your last Phase-3 working weight and do as many good reps as possible, stopping when you have ~1 left. App computes e1RM = w * (1 + (reps + 1)/30) and compares to your week-1 numbers. Then 1 back-off set of 8 at 80% (RIR 3)."
           },
@@ -7575,7 +7576,8 @@
            "substitutions": [
             "leg_press",
             "dumbbell_goblet_squat",
-            "goblet_box_squat"
+            "goblet_box_squat",
+            "barbell_back_squat"
            ],
            "notes": "NEW in Phase 2. Safety stops just below your lowest squat depth. Start with the bar plus small plates."
           },
@@ -8534,7 +8536,7 @@
       11,
       12
      ],
-     "goal": "Heavier main lifts (5-8 reps), floor-started barbell RDL and row, effort close to 1-2 reps short.",
+     "goal": "Heavier main lifts (5-8 reps), barbell back squat, RDL and row, effort close to 1-2 reps short.",
      "rirWeekOffsets": {
       "9": 0,
       "10": 0,
@@ -9038,7 +9040,7 @@
          "restBetweenRoundsSeconds": null,
          "items": [
           {
-           "exerciseId": "smith_machine_squat",
+           "exerciseId": "barbell_back_squat",
            "sets": 3,
            "repRange": [
             5,
@@ -9054,11 +9056,11 @@
            "optional": false,
            "test": null,
            "substitutions": [
+            "smith_machine_squat",
             "leg_press",
-            "dumbbell_goblet_squat",
-            "goblet_box_squat"
+            "dumbbell_goblet_squat"
            ],
-           "notes": "NEW in Phase 2. Safety stops just below your lowest squat depth. Start with the bar plus small plates."
+           "notes": "NEW in Phase 3: barbell back squat in the squat rack. Set the safety arms just below your lowest depth before every set. First session: start around 80% of your Smith squat weight."
           },
           {
            "exerciseId": "leg_press",
@@ -10478,7 +10480,7 @@
          "restBetweenRoundsSeconds": null,
          "items": [
           {
-           "exerciseId": "smith_machine_squat",
+           "exerciseId": "barbell_back_squat",
            "sets": 2,
            "repRange": [
             5,
@@ -10494,11 +10496,11 @@
            "optional": false,
            "test": null,
            "substitutions": [
+            "smith_machine_squat",
             "leg_press",
-            "dumbbell_goblet_squat",
-            "goblet_box_squat"
+            "dumbbell_goblet_squat"
            ],
-           "notes": "DELOAD: ~90% of last working weight, stop with 4+ reps left. NEW in Phase 2. Safety stops just below your lowest squat depth. Start with the bar plus small plates."
+           "notes": "DELOAD: ~90% of last working weight, stop with 4+ reps left. Safety arms set."
           },
           {
            "exerciseId": "leg_press",
@@ -11890,7 +11892,7 @@
          "restBetweenRoundsSeconds": null,
          "items": [
           {
-           "exerciseId": "smith_machine_squat",
+           "exerciseId": "barbell_back_squat",
            "sets": 1,
            "repRange": [
             3,
@@ -11906,9 +11908,9 @@
            "optional": false,
            "test": "rir1_rep_test",
            "substitutions": [
+            "smith_machine_squat",
             "leg_press",
-            "dumbbell_goblet_squat",
-            "goblet_box_squat"
+            "dumbbell_goblet_squat"
            ],
            "notes": "TEST: after normal warm-up sets, use your last Phase-3 working weight and do as many good reps as possible, stopping when you have about 1 left. Then 1 back-off set of 8 at 80% (stop 3 short)."
           },
@@ -14491,7 +14493,8 @@
            "substitutions": [
             "leg_press",
             "dumbbell_goblet_squat",
-            "goblet_box_squat"
+            "goblet_box_squat",
+            "barbell_back_squat"
            ],
            "notes": "NEW in Phase 2. Safety stops just below your lowest squat depth. Start with the bar plus small plates."
           },
@@ -15143,7 +15146,7 @@
       11,
       12
      ],
-     "goal": "Heavier main lifts (5-8 reps), floor-started barbell RDL and row, effort close to 1-2 reps short.",
+     "goal": "Heavier main lifts (5-8 reps), barbell back squat, RDL and row, effort close to 1-2 reps short.",
      "rirWeekOffsets": {
       "9": 0,
       "10": 0,
@@ -15615,7 +15618,7 @@
          "restBetweenRoundsSeconds": null,
          "items": [
           {
-           "exerciseId": "smith_machine_squat",
+           "exerciseId": "barbell_back_squat",
            "sets": 3,
            "repRange": [
             5,
@@ -15631,11 +15634,11 @@
            "optional": false,
            "test": null,
            "substitutions": [
+            "smith_machine_squat",
             "leg_press",
-            "dumbbell_goblet_squat",
-            "goblet_box_squat"
+            "dumbbell_goblet_squat"
            ],
-           "notes": "NEW in Phase 2. Safety stops just below your lowest squat depth. Start with the bar plus small plates."
+           "notes": "NEW in Phase 3: barbell back squat in the squat rack. Set the safety arms just below your lowest depth before every set. First session: start around 80% of your Smith squat weight."
           },
           {
            "exerciseId": "leg_press",
@@ -16718,7 +16721,7 @@
          "restBetweenRoundsSeconds": null,
          "items": [
           {
-           "exerciseId": "smith_machine_squat",
+           "exerciseId": "barbell_back_squat",
            "sets": 2,
            "repRange": [
             5,
@@ -16734,11 +16737,11 @@
            "optional": false,
            "test": null,
            "substitutions": [
+            "smith_machine_squat",
             "leg_press",
-            "dumbbell_goblet_squat",
-            "goblet_box_squat"
+            "dumbbell_goblet_squat"
            ],
-           "notes": "DELOAD: ~90% of last working weight, stop with 4+ reps left. NEW in Phase 2. Safety stops just below your lowest squat depth. Start with the bar plus small plates."
+           "notes": "DELOAD: ~90% of last working weight, stop with 4+ reps left. Safety arms set."
           },
           {
            "exerciseId": "leg_press",
@@ -17770,7 +17773,7 @@
          "restBetweenRoundsSeconds": null,
          "items": [
           {
-           "exerciseId": "smith_machine_squat",
+           "exerciseId": "barbell_back_squat",
            "sets": 1,
            "repRange": [
             3,
@@ -17786,9 +17789,9 @@
            "optional": false,
            "test": "rir1_rep_test",
            "substitutions": [
+            "smith_machine_squat",
             "leg_press",
-            "dumbbell_goblet_squat",
-            "goblet_box_squat"
+            "dumbbell_goblet_squat"
            ],
            "notes": "TEST: after normal warm-up sets, use your last Phase-3 working weight and do as many good reps as possible, stopping when you have about 1 left. Then 1 back-off set of 8 at 80% (stop 3 short)."
           },
@@ -19699,7 +19702,8 @@
            "substitutions": [
             "leg_press",
             "dumbbell_goblet_squat",
-            "goblet_box_squat"
+            "goblet_box_squat",
+            "barbell_back_squat"
            ],
            "notes": "NEW in Phase 2. Safety stops just below your lowest squat depth. Start with the bar plus small plates."
           },
@@ -19946,7 +19950,7 @@
       11,
       12
      ],
-     "goal": "Heavier main lifts (5-8 reps), floor-started barbell RDL and row, effort close to 1-2 reps short.",
+     "goal": "Heavier main lifts (5-8 reps), barbell back squat, RDL and row, effort close to 1-2 reps short.",
      "rirWeekOffsets": {
       "9": 0,
       "10": 0,
@@ -20450,7 +20454,7 @@
          "restBetweenRoundsSeconds": null,
          "items": [
           {
-           "exerciseId": "smith_machine_squat",
+           "exerciseId": "barbell_back_squat",
            "sets": 3,
            "repRange": [
             5,
@@ -20466,11 +20470,11 @@
            "optional": false,
            "test": null,
            "substitutions": [
+            "smith_machine_squat",
             "leg_press",
-            "dumbbell_goblet_squat",
-            "goblet_box_squat"
+            "dumbbell_goblet_squat"
            ],
-           "notes": "NEW in Phase 2. Safety stops just below your lowest squat depth. Start with the bar plus small plates."
+           "notes": "NEW in Phase 3: barbell back squat in the squat rack. Set the safety arms just below your lowest depth before every set. First session: start around 80% of your Smith squat weight."
           },
           {
            "exerciseId": "leg_press",
@@ -21180,7 +21184,7 @@
          "restBetweenRoundsSeconds": null,
          "items": [
           {
-           "exerciseId": "smith_machine_squat",
+           "exerciseId": "barbell_back_squat",
            "sets": 2,
            "repRange": [
             5,
@@ -21196,11 +21200,11 @@
            "optional": false,
            "test": null,
            "substitutions": [
+            "smith_machine_squat",
             "leg_press",
-            "dumbbell_goblet_squat",
-            "goblet_box_squat"
+            "dumbbell_goblet_squat"
            ],
-           "notes": "DELOAD: ~90% of last working weight, stop with 4+ reps left. NEW in Phase 2. Safety stops just below your lowest squat depth. Start with the bar plus small plates."
+           "notes": "DELOAD: ~90% of last working weight, stop with 4+ reps left. Safety arms set."
           },
           {
            "exerciseId": "leg_press",
@@ -21910,7 +21914,7 @@
          "restBetweenRoundsSeconds": null,
          "items": [
           {
-           "exerciseId": "smith_machine_squat",
+           "exerciseId": "barbell_back_squat",
            "sets": 1,
            "repRange": [
             3,
@@ -21926,9 +21930,9 @@
            "optional": false,
            "test": "rir1_rep_test",
            "substitutions": [
+            "smith_machine_squat",
             "leg_press",
-            "dumbbell_goblet_squat",
-            "goblet_box_squat"
+            "dumbbell_goblet_squat"
            ],
            "notes": "TEST: after normal warm-up sets, use your last Phase-3 working weight and do as many good reps as possible, stopping when you have about 1 left. Then 1 back-off set of 8 at 80% (stop 3 short)."
           },
@@ -24229,7 +24233,8 @@
            "substitutions": [
             "leg_press",
             "dumbbell_goblet_squat",
-            "goblet_box_squat"
+            "goblet_box_squat",
+            "barbell_back_squat"
            ],
            "notes": "NEW in Phase 2. Safety stops just below your lowest squat depth. Start with the bar plus small plates."
           },
@@ -25188,7 +25193,7 @@
       11,
       12
      ],
-     "goal": "Heavier main lifts (5-8 reps), floor-started barbell RDL and row, effort close to 1-2 reps short.",
+     "goal": "Heavier main lifts (5-8 reps), barbell back squat, RDL and row, effort close to 1-2 reps short.",
      "rirWeekOffsets": {
       "9": 0,
       "10": 0,
@@ -25692,7 +25697,7 @@
          "restBetweenRoundsSeconds": null,
          "items": [
           {
-           "exerciseId": "smith_machine_squat",
+           "exerciseId": "barbell_back_squat",
            "sets": 3,
            "repRange": [
             5,
@@ -25708,11 +25713,11 @@
            "optional": false,
            "test": null,
            "substitutions": [
+            "smith_machine_squat",
             "leg_press",
-            "dumbbell_goblet_squat",
-            "goblet_box_squat"
+            "dumbbell_goblet_squat"
            ],
-           "notes": "NEW in Phase 2. Safety stops just below your lowest squat depth. Start with the bar plus small plates."
+           "notes": "NEW in Phase 3: barbell back squat in the squat rack. Set the safety arms just below your lowest depth before every set. First session: start around 80% of your Smith squat weight."
           },
           {
            "exerciseId": "leg_press",
@@ -27132,7 +27137,7 @@
          "restBetweenRoundsSeconds": null,
          "items": [
           {
-           "exerciseId": "smith_machine_squat",
+           "exerciseId": "barbell_back_squat",
            "sets": 2,
            "repRange": [
             5,
@@ -27148,11 +27153,11 @@
            "optional": false,
            "test": null,
            "substitutions": [
+            "smith_machine_squat",
             "leg_press",
-            "dumbbell_goblet_squat",
-            "goblet_box_squat"
+            "dumbbell_goblet_squat"
            ],
-           "notes": "DELOAD: ~90% of last working weight, stop with 4+ reps left. NEW in Phase 2. Safety stops just below your lowest squat depth. Start with the bar plus small plates."
+           "notes": "DELOAD: ~90% of last working weight, stop with 4+ reps left. Safety arms set."
           },
           {
            "exerciseId": "leg_press",
@@ -28544,7 +28549,7 @@
          "restBetweenRoundsSeconds": null,
          "items": [
           {
-           "exerciseId": "smith_machine_squat",
+           "exerciseId": "barbell_back_squat",
            "sets": 1,
            "repRange": [
             3,
@@ -28560,9 +28565,9 @@
            "optional": false,
            "test": "rir1_rep_test",
            "substitutions": [
+            "smith_machine_squat",
             "leg_press",
-            "dumbbell_goblet_squat",
-            "goblet_box_squat"
+            "dumbbell_goblet_squat"
            ],
            "notes": "TEST: after normal warm-up sets, use your last Phase-3 working weight and do as many good reps as possible, stopping when you have about 1 left. Then 1 back-off set of 8 at 80% (stop 3 short)."
           },

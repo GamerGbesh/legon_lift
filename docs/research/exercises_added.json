@@ -1,10 +1,11 @@
 [
  {
   "id": "machine_calf_raise",
-  "name": "Calf Raise Machine",
+  "name": "Seated Calf Press Machine",
   "aliases": [
-   "Standing Calf Raise Machine",
-   "Seated Calf Raise Machine",
+   "Calf Press Machine",
+   "Seated Calf Press",
+   "Calf Raise Machine",
    "Ankle Machine",
    "Calf Machine"
   ],
@@ -24,7 +25,7 @@
   "startingWeightKg": {
    "low": 30,
    "high": 60,
-   "note": "This is the machine listed as the 'Ankle machine' at the UG gym. Stack numbers differ between brands, so treat the number as a pin setting. Standing machine: start where 15 slow, full-range reps feel steady. Seated machine (plates on a lever over your knees): log only the plates you add and start with 10-20 kg."
+   "note": "This is the machine listed as the 'Ankle machine' at the UG gym: you sit with your legs out in front and push a footplate with the balls of your feet. Stack numbers differ between brands, so treat the number as a pin setting. Start where 15 slow, full-range reps feel steady."
   },
   "defaultSets": 3,
   "repRange": [
@@ -34,48 +35,47 @@
   "restSeconds": 60,
   "durationSeconds": null,
   "setup": [
-   "Check which kind it is. Standing: pads rest on your shoulders. Seated: a pad rests on top of your thighs just above the knees.",
-   "Standing: set the shoulder pads so you have to bend your knees slightly to get under them, then stand up tall to lift the weight off the stack.",
-   "Seated: set the thigh pad so it presses lightly on your lower thighs, then push up on your toes and release the safety lever.",
-   "Put only the balls of your feet on the edge of the step, hip-width apart, toes pointing forward. Heels hang off.",
-   "Hold the handles lightly for balance. Wipe the step dry if it is sweaty."
+   "Adjust the seat so that with the balls of your feet on the footplate your legs are almost straight (a tiny bend in the knees, not locked).",
+   "Sit with your back and hips flat against the back pad and hold the handles.",
+   "Put only the balls of your feet on the bottom edge of the footplate, hip-width apart, toes pointing forward. Heels hang off.",
+   "Push the plate (or yourself, on machines where the seat slides back) out by pointing your toes, then let it come back slowly.",
+   "Wipe the footplate dry if it is sweaty."
   ],
   "cues": [
-   "Let your heels sink below the step for a deep stretch, pause 1-2 seconds",
-   "Push through the big toe and rise as high as you can",
-   "Squeeze at the top for 1 second",
-   "Slow on the way down, no bouncing",
+   "Let your heels come back towards you for a deep stretch, pause 1-2 seconds",
+   "Push through the big toe and point your feet as far as you can",
+   "Squeeze at the end for 1 second",
+   "Slow on the way back, no bouncing",
    "Knees stay still: only the ankles move"
   ],
   "mistakes": [
-   "Bouncing at the bottom instead of pausing",
+   "Bouncing at the stretch instead of pausing",
    "Tiny half reps with heavy weight",
-   "Bending and straightening the knees to help (standing version)",
+   "Bending and straightening the knees to help push",
+   "Feet sliding up so you push with the middle of the foot",
    "Rolling onto the outside edges of the feet"
   ],
-  "breathing": "Breathe out as you rise, breathe in as you lower. Keep breathing steadily for the whole set.",
-  "safety": "A very safe machine for a beginner. The main risk is a foot slipping off a wet step, so use dry shoes, keep the whole ball of each foot on the step and re-engage the safety lever (seated) before you step off. On the standing version, do not round your back under the pads; stand tall. Calves get very sore after the first sessions, so keep week 1 easy.",
+  "breathing": "Breathe out as you push, breathe in as it comes back. Keep breathing steadily for the whole set.",
+  "safety": "A very safe machine for a beginner. The main risk is a foot slipping off the footplate, so use dry shoes and keep the whole ball of each foot on the plate. Never lock the knees hard. Calves get very sore after the first sessions, so keep week 1 easy.",
   "substitutions": [
    "leg_press_calf_raise",
    "smith_machine_calf_raise",
    "dumbbell_standing_calf_raise"
   ],
-  "freeExerciseDbId": "Standing_Calf_Raises",
+  "freeExerciseDbId": "Calf_Press_On_The_Leg_Press_Machine",
   "images": [
-   "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Calf_Raises/0.jpg",
-   "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Calf_Raises/1.jpg"
+   "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Calf_Press_On_The_Leg_Press_Machine/0.jpg",
+   "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Calf_Press_On_The_Leg_Press_Machine/1.jpg"
   ],
   "video": {
-   "url": "https://www.youtube.com/watch?v=VFly5vISChc",
-   "title": "Standing Calf Raise Machine • One of the best options for calf development (muscle on back side of",
-   "channel": "Dr. John Andrus DPT",
+   "url": "https://www.youtube.com/watch?v=KxEYX_cuesM",
+   "title": "Leg Press Calves",
+   "channel": "Renaissance Periodization",
    "verified": true
   },
   "sources": [
-   "https://www.strengthlog.com/standing-calf-raise/",
    "https://www.strengthlog.com/seated-calf-raise/",
-   "https://www.youtube.com/watch?v=VFly5vISChc",
-   "https://www.youtube.com/watch?v=z1N8ZRsb4bg"
+   "https://www.youtube.com/watch?v=KxEYX_cuesM"
   ]
  },
  {
@@ -119,7 +119,7 @@
   "restSeconds": 150,
   "durationSeconds": null,
   "setup": [
-   "There is no rack at the UG gym, so this lift starts from the floor. Load the largest-diameter plates you can (20 kg plates if your total allows) so the bar sits around mid-shin. If only small plates fit your load and the bar sits very low, do the dumbbell RDL instead.",
+   "Easiest: set the bar on the squat rack hooks at mid-thigh height and lift it off. If the rack is taken, start from the floor: load the largest-diameter plates you can (20 kg plates if your total allows) so the bar sits around mid-shin. If only small plates fit your load and the bar sits very low, do the dumbbell RDL instead.",
    "Stand with the bar over the middle of your feet, feet hip-width apart, toes forward.",
    "Get the bar to standing safely: bend your knees, grip just outside your legs with palms facing you, flat back, chest up, then stand up by pushing the floor away. This pick-up is not a rep.",
    "Stand tall with the bar against your thighs, soft knees, shoulders back and down.",
@@ -518,6 +518,85 @@
   "video": null,
   "sources": [
    "User's gym (UG Legon) has a diverging lat pulldown machine; added at the user's request."
+  ]
+ },
+ {
+  "id": "barbell_back_squat",
+  "name": "Barbell Back Squat",
+  "aliases": [
+   "Back Squat",
+   "Barbell Squat",
+   "Squat"
+  ],
+  "category": "legs",
+  "primaryMuscles": [
+   "quads",
+   "glutes"
+  ],
+  "secondaryMuscles": [
+   "adductors",
+   "hamstrings",
+   "lower_back",
+   "abs"
+  ],
+  "equipment": [
+   "barbell",
+   "plates"
+  ],
+  "mechanic": "compound",
+  "difficulty": 3,
+  "unilateral": false,
+  "loadType": "barbell",
+  "weightIncrementKg": 5,
+  "startingWeightKg": {
+   "low": 20,
+   "high": 40,
+   "note": "TOTAL including the 20 kg Olympic bar (some gym bars are lighter, so check). First session: empty bar for 2 sets to learn unracking and depth. A good first guess after 8 weeks of Smith squats is about 80% of your Smith squat weight: the free bar has to be balanced, so it feels heavier. Needs a squat rack with safety arms or pins set; if the rack is taken, do the Smith machine squat instead."
+  },
+  "defaultSets": 3,
+  "repRange": [
+   5,
+   8
+  ],
+  "restSeconds": 180,
+  "durationSeconds": null,
+  "setup": [
+   "Use the squat rack. Set the J-hooks at about mid-chest height so you can unrack with a small knee bend.",
+   "Set the safety arms or pins just below your lowest squat depth (try the depth with the empty bar first). Never squat a free barbell alone without them.",
+   "Duck under the bar and rest it on the meaty upper back (traps), NOT the neck. Hands just outside shoulders, elbows pointing down.",
+   "Stand up to lift the bar off the hooks, take 2-3 small steps back, feet shoulder-width, toes turned out a little.",
+   "At the end of the set, walk forward until the bar touches the uprights, then lower it onto the hooks."
+  ],
+  "cues": [
+   "Big breath and brace your belly before each rep",
+   "Sit down between your heels, chest up",
+   "Knees follow your toes, whole foot on the floor",
+   "Thighs to about parallel, or as deep as you keep a flat back",
+   "Drive up and keep the bar over the middle of your foot"
+  ],
+  "mistakes": [
+   "Squatting without the safety arms set",
+   "Bar on the neck",
+   "Heels lifting or weight shifting to the toes",
+   "Knees caving in on the way up",
+   "Hips shooting up first so it turns into a good morning"
+  ],
+  "breathing": "Deep breath and brace at the top, hold through the descent, exhale through pursed lips as you pass the hardest part on the way up. Breathe again at the top before the next rep.",
+  "safety": "If a rep fails, sit down onto the safety arms and step out from under the bar; that is what they are for. Add weight only when every rep looks the same. Stop with sharp knee or back pain and go back to the Smith squat or leg press.",
+  "substitutions": [
+   "smith_machine_squat",
+   "leg_press",
+   "dumbbell_goblet_squat"
+  ],
+  "freeExerciseDbId": "Barbell_Squat",
+  "images": [
+   "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Squat/0.jpg",
+   "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Squat/1.jpg"
+  ],
+  "video": null,
+  "sources": [
+   "User confirmed the UG Legon gym has a squat rack (2026-12-07).",
+   "https://github.com/yuhonas/free-exercise-db"
   ]
  }
 ]

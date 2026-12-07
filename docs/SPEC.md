@@ -871,6 +871,7 @@ managed 5 of 10 reps) and never asks for more than 4 ramp sets. Test table (WS2)
 |---|---|---|
 | `smith_machine_bench_press` | `machine_chest_press` | `0.8 * src` (total incl. bar) |
 | `smith_machine_squat` | `leg_press` | `max(smithBarKg + 10, 0.4 * src)` |
+| `barbell_back_squat` | `smith_machine_squat`, else `leg_press` | `max(barKg, 0.8 * src)` from the Smith squat; `max(barKg + 10, 0.4 * src)` from the leg press |
 | `barbell_romanian_deadlift` | `dumbbell_romanian_deadlift` | `1.6 * src` (src is per dumbbell) |
 | `barbell_bent_over_row` | `chest_supported_db_row` or `one_arm_db_row` | `1.5 * src` |
 | `seated_dumbbell_shoulder_press` | `machine_shoulder_press` | `0.35 * src` per dumbbell |

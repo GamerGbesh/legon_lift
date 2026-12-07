@@ -4073,7 +4073,8 @@
   "substitutions": [
    "goblet_box_squat",
    "leg_press",
-   "smith_machine_squat"
+   "smith_machine_squat",
+   "barbell_back_squat"
   ],
   "freeExerciseDbId": "Goblet_Squat",
   "images": [
@@ -4256,7 +4257,8 @@
   "substitutions": [
    "leg_press",
    "dumbbell_goblet_squat",
-   "goblet_box_squat"
+   "goblet_box_squat",
+   "barbell_back_squat"
   ],
   "freeExerciseDbId": "Smith_Machine_Squat",
   "images": [
@@ -7551,8 +7553,8 @@
   "tracking": "weight_reps",
   "dumbbellCount": null,
   "localImages": [
-   "assets/exercises/leg_press_calf_raise_0.jpg",
-   "assets/exercises/leg_press_calf_raise_1.jpg"
+   "assets/exercises/machine_calf_raise_0.jpg",
+   "assets/exercises/machine_calf_raise_1.jpg"
   ]
  },
  {
@@ -7596,7 +7598,7 @@
   "restSeconds": 150,
   "durationSeconds": null,
   "setup": [
-   "There is no rack at the UG gym, so this lift starts from the floor. Load the largest-diameter plates you can (20 kg plates if your total allows) so the bar sits around mid-shin. If only small plates fit your load and the bar sits very low, do the dumbbell RDL instead.",
+   "Easiest: set the bar on the squat rack hooks at mid-thigh height and lift it off. If the rack is taken, start from the floor: load the largest-diameter plates you can (20 kg plates if your total allows) so the bar sits around mid-shin. If only small plates fit your load and the bar sits very low, do the dumbbell RDL instead.",
    "Stand with the bar over the middle of your feet, feet hip-width apart, toes forward.",
    "Get the bar to standing safely: bend your knees, grip just outside your legs with palms facing you, flat back, chest up, then stand up by pushing the floor away. This pick-up is not a rep.",
    "Stand tall with the bar against your thighs, soft knees, shoulders back and down.",
@@ -8035,5 +8037,91 @@
   "tracking": "weight_reps",
   "dumbbellCount": null,
   "localImages": []
+ },
+ {
+  "id": "barbell_back_squat",
+  "name": "Barbell Back Squat",
+  "aliases": [
+   "Back Squat",
+   "Barbell Squat",
+   "Squat"
+  ],
+  "category": "legs",
+  "primaryMuscles": [
+   "quads",
+   "glutes"
+  ],
+  "secondaryMuscles": [
+   "adductors",
+   "hamstrings",
+   "lower_back",
+   "abs"
+  ],
+  "equipment": [
+   "barbell",
+   "plates"
+  ],
+  "mechanic": "compound",
+  "difficulty": 3,
+  "unilateral": false,
+  "loadType": "barbell",
+  "weightIncrementKg": 5,
+  "startingWeightKg": {
+   "low": 20,
+   "high": 40,
+   "note": "TOTAL including the 20 kg Olympic bar (some gym bars are lighter, so check). First session: empty bar for 2 sets to learn unracking and depth. A good first guess after 8 weeks of Smith squats is about 80% of your Smith squat weight: the free bar has to be balanced, so it feels heavier. Needs a squat rack with safety arms or pins set; if the rack is taken, do the Smith machine squat instead."
+  },
+  "defaultSets": 3,
+  "repRange": [
+   5,
+   8
+  ],
+  "restSeconds": 180,
+  "durationSeconds": null,
+  "setup": [
+   "Use the squat rack. Set the J-hooks at about mid-chest height so you can unrack with a small knee bend.",
+   "Set the safety arms or pins just below your lowest squat depth (try the depth with the empty bar first). Never squat a free barbell alone without them.",
+   "Duck under the bar and rest it on the meaty upper back (traps), NOT the neck. Hands just outside shoulders, elbows pointing down.",
+   "Stand up to lift the bar off the hooks, take 2-3 small steps back, feet shoulder-width, toes turned out a little.",
+   "At the end of the set, walk forward until the bar touches the uprights, then lower it onto the hooks."
+  ],
+  "cues": [
+   "Big breath and brace your belly before each rep",
+   "Sit down between your heels, chest up",
+   "Knees follow your toes, whole foot on the floor",
+   "Thighs to about parallel, or as deep as you keep a flat back",
+   "Drive up and keep the bar over the middle of your foot"
+  ],
+  "mistakes": [
+   "Squatting without the safety arms set",
+   "Bar on the neck",
+   "Heels lifting or weight shifting to the toes",
+   "Knees caving in on the way up",
+   "Hips shooting up first so it turns into a good morning"
+  ],
+  "breathing": "Deep breath and brace at the top, hold through the descent, exhale through pursed lips as you pass the hardest part on the way up. Breathe again at the top before the next rep.",
+  "safety": "If a rep fails, sit down onto the safety arms and step out from under the bar; that is what they are for. Add weight only when every rep looks the same. Stop with sharp knee or back pain and go back to the Smith squat or leg press.",
+  "substitutions": [
+   "smith_machine_squat",
+   "leg_press",
+   "dumbbell_goblet_squat"
+  ],
+  "freeExerciseDbId": "Barbell_Squat",
+  "images": [
+   "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Squat/0.jpg",
+   "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Squat/1.jpg"
+  ],
+  "video": null,
+  "sources": [
+   "User confirmed the UG Legon gym has a squat rack (2026-12-07).",
+   "https://github.com/yuhonas/free-exercise-db"
+  ],
+  "movementPattern": "squat",
+  "tracking": "weight_reps",
+  "dumbbellCount": null,
+  "localImages": [
+   "assets/exercises/barbell_back_squat_0.jpg",
+   "assets/exercises/barbell_back_squat_1.jpg"
+  ]
  }
 ]

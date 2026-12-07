@@ -105,6 +105,9 @@ void main() {
       ('barbell_bent_over_row', s('chest_supported_db_row', 16), 24), // 1.5 x
       ('barbell_bent_over_row', s('one_arm_db_row', 20), 30), // second source
       ('seated_dumbbell_shoulder_press', s('machine_shoulder_press', 40), 14), // 0.35 x
+      ('barbell_back_squat', s('smith_machine_squat', 60), 48), // 0.8 x the Smith squat
+      ('barbell_back_squat', s('smith_machine_squat', 20), 20), // never below the empty bar
+      ('barbell_back_squat', s('leg_press', 150), 60), // no Smith squat yet: 0.4 x leg press
       ('smith_machine_bench_press', const {}, null), // no source yet
       ('machine_chest_press', s('leg_press', 100), null), // not a transfer lift
     ];
@@ -118,6 +121,13 @@ void main() {
         }
       });
     }
+    test('the Smith squat is preferred over the leg press for the back squat', () {
+      final states = {
+        'smith_machine_squat': state('smith_machine_squat', workingKg: 50),
+        'leg_press': state('leg_press', workingKg: 200),
+      };
+      expect(transferSeed('barbell_back_squat', states, gymEq), 40);
+    });
     test('chest-supported row is preferred over the one-arm row', () {
       final states = {
         'chest_supported_db_row': state('chest_supported_db_row', workingKg: 10),

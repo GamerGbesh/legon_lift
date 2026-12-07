@@ -15,6 +15,7 @@ const int rampRestSeconds = 75;
 const Map<String, List<String>> seedTransferSources = {
   'smith_machine_bench_press': ['machine_chest_press'],
   'smith_machine_squat': ['leg_press'],
+  'barbell_back_squat': ['smith_machine_squat', 'leg_press'],
   'barbell_romanian_deadlift': ['dumbbell_romanian_deadlift'],
   'barbell_bent_over_row': ['chest_supported_db_row', 'one_arm_db_row'],
   'seated_dumbbell_shoulder_press': ['machine_shoulder_press'],
@@ -33,6 +34,9 @@ double? transferSeed(String exerciseId, Map<String, ExerciseState> states, Equip
     if (src == null || src <= 0) continue;
     return switch (exerciseId) {
       'smith_machine_bench_press' => 0.8 * src, // total including the bar
+      // A free bar has to be balanced, so start below the Smith weight; from the leg press, like the Smith squat.
+      'barbell_back_squat' when source == 'smith_machine_squat' => math.max(eq.barKg, 0.8 * src),
+      'barbell_back_squat' => math.max(eq.barKg + 10, 0.4 * src),
       'smith_machine_squat' => math.max(eq.smithBarKg + 10, 0.4 * src),
       'barbell_romanian_deadlift' => 1.6 * src, // src is per dumbbell
       'barbell_bent_over_row' => 1.5 * src,

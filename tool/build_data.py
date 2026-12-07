@@ -76,7 +76,7 @@ PATTERN = {
     # legs
     "leg_press": "squat", "leg_extension": "knee_extension", "seated_leg_curl": "knee_flexion",
     "lying_leg_curl": "knee_flexion", "dumbbell_goblet_squat": "squat", "goblet_box_squat": "squat",
-    "smith_machine_squat": "squat", "supported_split_squat": "lunge", "dumbbell_step_up": "lunge",
+    "smith_machine_squat": "squat", "barbell_back_squat": "squat", "supported_split_squat": "lunge", "dumbbell_step_up": "lunge",
     "dumbbell_romanian_deadlift": "hinge", "barbell_romanian_deadlift": "hinge",
     "cable_pull_through": "hinge", "smith_machine_hip_thrust": "hip_thrust",
     "dumbbell_hip_thrust": "hip_thrust", "glute_bridge": "hip_thrust",
@@ -110,6 +110,7 @@ CROSS_LINKS = [
     ("leg_press", "smith_machine_squat"),
     ("leg_press", "dumbbell_goblet_squat"),
     ("smith_machine_squat", "goblet_box_squat"),
+    ("smith_machine_squat", "barbell_back_squat"),
     ("dumbbell_romanian_deadlift", "barbell_romanian_deadlift"),
     ("dumbbell_romanian_deadlift", "cable_pull_through"),
     ("seated_leg_curl", "lying_leg_curl"),
@@ -288,7 +289,7 @@ RENAME = {
     "smith_machine_romanian_deadlift": "cable_pull_through",
 }
 # substitutes that need equipment the gym does not have -> dropped
-DROP_SUBS = {"barbell_back_squat", "bench_dip_feet_on_floor", "cable_chest_press_standing",
+DROP_SUBS = {"bench_dip_feet_on_floor", "cable_chest_press_standing",
              "cable_leg_extension", "cable_standing_leg_curl"}
 
 STRETCHES = {
@@ -384,7 +385,8 @@ class ProgramBuilder:
             subs = ["lying_leg_curl"] + list(subs)
         if old == "leg_press_calf_raise":
             subs = ["leg_press_calf_raise", "smith_machine_calf_raise", "dumbbell_standing_calf_raise"]
-            notes = ("Calf raise machine (the gym's 'ankle machine'): full stretch at the bottom, 1 s squeeze at the top. "
+            notes = ("Seated calf press (the gym's 'ankle machine'): full stretch with heels back, 1 s squeeze with toes "
+                     "pointed. "
                      "Busy or broken: calf raise on the leg press. " + notes.replace(
                          "On the leg press with the safety catches set: balls of feet on the bottom edge, knees soft, "
                          "full stretch then up. Avoids the uncertain 'ankle machine'.", "")).strip()
@@ -562,7 +564,7 @@ def build_phase2(p1, ex_lookup, builder):
 def build_phase3(p2, builder):
     ph = copy.deepcopy(p2)
     ph.update({"phaseId": "progress", "name": "Phase 3 - Progress", "weeks": [9, 10, 11, 12],
-               "goal": "Heavier main lifts (5-8 reps), floor-started barbell RDL and row, effort close to 1-2 reps short.",
+               "goal": "Heavier main lifts (5-8 reps), barbell back squat, RDL and row, effort close to 1-2 reps short.",
                "rirWeekOffsets": {"9": 0, "10": 0, "11": -1, "12": -1},
                "rirFloorByRole": {"primary": 1, "secondary": 1, "accessory": 0},
                "unlocks": ["machines", "dumbbells", "cables", "smith_machine", "barbell_floor_lifts"]})
@@ -653,6 +655,38 @@ def build_retest(p3):
     return ph
 
 
+BACK_SQUAT_NOTES = ("NEW in Phase 3: barbell back squat in the squat rack. Set the safety arms just below your "
+                    "lowest depth before every set. First session: start around 80% of your Smith squat weight.")
+BACK_SQUAT_PHASES = ("progress", "deload", "retest")
+
+
+def swap_in_back_squat(ph, builder):
+    """From Phase 3 on, the barbell back squat (the gym has a rack) takes the Smith squat's slot.
+
+    Sets, reps, effort, rest, role and test settings of the slot are kept; the Smith squat becomes
+    the first substitute so a busy rack is one tap away.
+    """
+    if ph["phaseId"] not in BACK_SQUAT_PHASES:
+        return
+    for d in ph["days"]:
+        for _b, i in _main_items(d):
+            if i["exerciseId"] != "smith_machine_squat":
+                continue
+            new = builder.norm_item({"exerciseId": "barbell_back_squat", "sets": i["sets"],
+                                     "repRange": i["repRange"], "rir": i["rir"], "restSeconds": i["restSeconds"],
+                                     "role": i["role"], "warmupSets": i["warmupSets"], "weightIncrementKg": 5,
+                                     "substitutions": ["smith_machine_squat", "leg_press", "dumbbell_goblet_squat"],
+                                     "notes": BACK_SQUAT_NOTES}, "main")
+            if ph["phaseId"] == "deload":
+                new["notes"] = "DELOAD: ~90% of last working weight, stop with 4+ reps left. Safety arms set."
+            elif ph["phaseId"] == "retest":
+                new["notes"] = i["notes"]
+            new["optional"] = i["optional"]
+            new["test"] = i["test"]
+            i.update(new)
+        d["estimatedMinutes"] = estimate(d)
+
+
 PROGRAM_META = {
     "ppl_3day": {"recommendedWeekdays": [1, 3, 5], "splitKey": "push_pull_legs"},
     "upper_lower_rotating_3day": {"recommendedWeekdays": [1, 3, 5], "splitKey": "upper_lower"},
@@ -681,6 +715,8 @@ _FOUNDATION = ("Learn every machine and movement, set safe starting weights, bui
 
 # Phase blurbs on the Program tab that the draft wrote as notes to itself.
 PHASE_GOALS = {
+    ("ppl_3day", "progress"): "Free-weight barbell work (back squat, RDL, row), heavier main lifts (5-8 reps), "
+                              "push close to failure on safe exercises.",
     ("ppl_3day", "retest"): "Measure progress: one test set (stop with ~1 rep left) on each day's first two "
                             "main lifts, then light accessories. Take body measurements.",
     ("upper_lower_rotating_3day", "foundation"): _FOUNDATION + " Each muscle is trained about 1.5 times a week.",
@@ -705,6 +741,7 @@ def build_programs(exercises):
             p3 = build_phase3(p2, b)
             phases = [p1, p2, p3, build_deload(p3), build_retest(p3)]
         for ph in phases:
+            swap_in_back_squat(ph, b)
             goal = PHASE_GOALS.get((p["programId"], ph["phaseId"]))
             if goal:
                 ph["goal"] = goal
@@ -734,8 +771,10 @@ def build_programs(exercises):
         "defaultProgramId": "ppl_3day",
         "progression": prog,
         "equipmentAssumptions": {
-            "noRack": "No squat rack / bench uprights listed: barbell squat and bench default to the Smith machine. "
-                      "Barbell lifts used are floor-started (RDL, bent-over row).",
+            "squatRack": "The gym has a squat rack (confirmed by the user). The Smith squat is the main squat in "
+                         "Phase 2; the barbell back squat replaces it from Phase 3, with the Smith squat as its "
+                         "first substitute. No bench uprights are confirmed, so barbell bench stays off by default. "
+                         "RDL and bent-over row start from the floor.",
             "ankleMachine": "Resolved by the user (docs/research/USER_NOTES.md): the 'ankle machine' is a calf raise "
                             "machine. machine_calf_raise is the default calf exercise, but every calf slot is optional "
                             "and leg_press_calf_raise is its first substitute, so nothing breaks if the machine turns "
@@ -813,7 +852,7 @@ def build_personalization(exercise_ids):
             "cable": "Cable machine", "lat_pulldown_machine": "Lat pulldown machine",
             "shoulder_press_machine": "Shoulder press machine", "chest_press_machine": "Chest press machine",
             "bike": "Exercise bike", "treadmill": "Treadmill", "barbell": "Barbells", "dumbbell": "Dumbbells",
-            "leg_press": "Leg press", "plates": "Weight plates", "calf_raise_machine": "Calf raise machine ('ankle machine')",
+            "leg_press": "Leg press", "plates": "Weight plates", "calf_raise_machine": "Seated calf press machine ('ankle machine')",
             "leg_curl_machine": "Leg curl machine", "leg_extension_machine": "Leg extension machine",
             "smith_machine": "Smith machine", "bench": "Adjustable benches", "bodyweight": "Floor space / bodyweight",
             "ankle_strap": "Ankle strap for the cable (not confirmed)",
@@ -845,7 +884,7 @@ def build_personalization(exercise_ids):
         "knee": {"avoid_ids": ["supported_split_squat", "dumbbell_step_up"], "avoid_patterns": ["lunge"],
                  "cue": "Knees: on the leg press put your feet a bit higher, lower only as deep as feels fine. "
                         "Leg extension: lighter weight, slow. Stop any exercise that hurts more than 3/10."},
-        "lower_back": {"avoid_ids": ["barbell_romanian_deadlift", "barbell_bent_over_row",
+        "lower_back": {"avoid_ids": ["barbell_romanian_deadlift", "barbell_bent_over_row", "barbell_back_squat",
                                      "smith_machine_bent_over_row", "bodyweight_good_morning",
                                      "prone_superman_back_extension"],
                        "avoid_patterns": [], "lock_unlocks": ["barbell_floor_lifts"],

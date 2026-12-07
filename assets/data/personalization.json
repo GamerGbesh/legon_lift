@@ -438,6 +438,7 @@
    "avoid_ids": [
     "barbell_romanian_deadlift",
     "barbell_bent_over_row",
+    "barbell_back_squat",
     "smith_machine_bent_over_row",
     "bodyweight_good_morning",
     "prone_superman_back_extension"
