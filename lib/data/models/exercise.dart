@@ -95,6 +95,7 @@ class Exercise {
     required this.tracking,
     this.dumbbellCount,
     this.localImages = const [],
+    this.stackKg = const [],
   });
 
   final String id, name;
@@ -127,6 +128,10 @@ class Exercise {
 
   /// Bundled asset keys (`assets/exercises/<id>_<n>.jpg`); may be empty.
   final List<String> localImages;
+
+  /// The kg numbers printed on this machine's weight stack, ascending (pin positions). Empty when
+  /// the stack is unknown; then loads are multiples of the increment.
+  final List<double> stackKg;
 
   bool get isLoaded => tracking == Tracking.weightReps;
   bool get needsBarMath => loadType == LoadType.smith || loadType == LoadType.barbell;
@@ -173,6 +178,7 @@ class Exercise {
         tracking: Tracking.fromWire(readString(j, 'tracking')),
         dumbbellCount: readIntOrNull(j, 'dumbbellCount'),
         localImages: readStringList(j, 'localImages', optional: true),
+        stackKg: readDoubleList(j, 'stackKg', optional: true),
       );
     } on FormatException catch (e) {
       throw FormatException('Exercise "$id": ${e.message}');
@@ -212,6 +218,7 @@ class Exercise {
         'tracking': tracking.wire,
         'dumbbellCount': dumbbellCount,
         'localImages': localImages,
+        'stackKg': stackKg,
       };
 
   Exercise copyWith({
@@ -246,6 +253,7 @@ class Exercise {
     Tracking? tracking,
     int? Function()? dumbbellCount,
     List<String>? localImages,
+    List<double>? stackKg,
   }) =>
       Exercise(
         id: id ?? this.id,
@@ -279,6 +287,7 @@ class Exercise {
         tracking: tracking ?? this.tracking,
         dumbbellCount: dumbbellCount != null ? dumbbellCount() : this.dumbbellCount,
         localImages: localImages ?? this.localImages,
+        stackKg: stackKg ?? this.stackKg,
       );
 
   List<Object?> get _props => [
@@ -286,6 +295,7 @@ class Exercise {
         unilateral, loadType, weightIncrementKg, startingWeightKg, defaultSets, repRange, restSeconds,
         durationSeconds, setup, cues, mistakes, breathing, safety, substitutions, freeExerciseDbId, images,
         video, sources, movementPattern, tracking, dumbbellCount, localImages,
+        stackKg,
       ];
   @override
   bool operator ==(Object other) => other is Exercise && propsEqual(_props, other._props);

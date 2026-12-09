@@ -35,7 +35,7 @@ EXERCISE_FIELDS = [
     "restSeconds", "durationSeconds", "setup", "cues", "mistakes", "breathing", "safety", "substitutions",
     "freeExerciseDbId", "images", "video", "sources",
     # added by tool/build_data.py
-    "movementPattern", "tracking", "dumbbellCount", "localImages",
+    "movementPattern", "tracking", "dumbbellCount", "localImages", "stackKg",
 ]
 CATEGORIES = {"push", "pull", "legs", "core", "cardio", "warmup", "mobility"}
 LOAD_TYPES = {"dumbbell", "cable", "time", "bodyweight", "stack", "smith", "barbell", "plate_loaded"}
@@ -145,8 +145,15 @@ def check_exercises(exs, require_images):
         v = e["video"]
         if v is not None and not (isinstance(v, dict) and str(v.get("url", "")).startswith("https://www.youtube.com/")):
             err(f"{eid}: bad video")
-        if len(e["images"]) != len(e["localImages"]):
+        own_photos = not e["images"] and e["freeExerciseDbId"] is None
+        if len(e["images"]) != len(e["localImages"]) and not own_photos:
             err(f"{eid}: images/localImages length mismatch")
+        stack = e["stackKg"]
+        if stack:
+            if e["loadType"] not in ("stack", "cable"):
+                err(f"{eid}: stackKg on a {e['loadType']} exercise")
+            if not all(isinstance(w, (int, float)) and w > 0 for w in stack) or stack != sorted(set(stack)):
+                err(f"{eid}: stackKg must be positive, ascending and distinct")
         for n, li in enumerate(e["localImages"]):
             if li != f"assets/exercises/{eid}_{n}.jpg":
                 err(f"{eid}: localImages[{n}] should be assets/exercises/{eid}_{n}.jpg")

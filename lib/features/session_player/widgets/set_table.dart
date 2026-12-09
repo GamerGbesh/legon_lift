@@ -202,7 +202,7 @@ class _ActiveRow extends StatelessWidget {
               step: c.weightStepFor(row),
               unit: unit,
               decimals: 2,
-              onChanged: c.setDraftWeight,
+              onChanged: (v) => c.setDraftWeight(c.stepWeight(ex, c.draftWeight, v)),
               onTapValue: () async {
                 final v = await showNumberEntrySheet(context,
                     title: 'Weight', initial: c.draftWeight, unit: unit, decimals: 2, max: 500);

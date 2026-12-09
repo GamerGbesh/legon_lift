@@ -88,7 +88,8 @@
   "localImages": [
    "assets/exercises/machine_chest_press_0.jpg",
    "assets/exercises/machine_chest_press_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "dumbbell_bench_press",
@@ -180,7 +181,8 @@
   "localImages": [
    "assets/exercises/dumbbell_bench_press_0.jpg",
    "assets/exercises/dumbbell_bench_press_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "incline_dumbbell_press",
@@ -266,7 +268,8 @@
   "localImages": [
    "assets/exercises/incline_dumbbell_press_0.jpg",
    "assets/exercises/incline_dumbbell_press_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "smith_machine_bench_press",
@@ -355,7 +358,8 @@
   "localImages": [
    "assets/exercises/smith_machine_bench_press_0.jpg",
    "assets/exercises/smith_machine_bench_press_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "smith_machine_incline_press",
@@ -441,7 +445,8 @@
   "localImages": [
    "assets/exercises/smith_machine_incline_press_0.jpg",
    "assets/exercises/smith_machine_incline_press_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "barbell_bench_press",
@@ -532,7 +537,8 @@
   "localImages": [
    "assets/exercises/barbell_bench_press_0.jpg",
    "assets/exercises/barbell_bench_press_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "dumbbell_fly",
@@ -615,7 +621,8 @@
   "localImages": [
    "assets/exercises/dumbbell_fly_0.jpg",
    "assets/exercises/dumbbell_fly_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "incline_dumbbell_fly",
@@ -697,7 +704,8 @@
   "localImages": [
    "assets/exercises/incline_dumbbell_fly_0.jpg",
    "assets/exercises/incline_dumbbell_fly_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "high_to_low_cable_fly",
@@ -781,7 +789,8 @@
   "localImages": [
    "assets/exercises/high_to_low_cable_fly_0.jpg",
    "assets/exercises/high_to_low_cable_fly_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "low_to_high_cable_fly",
@@ -865,7 +874,8 @@
   "localImages": [
    "assets/exercises/low_to_high_cable_fly_0.jpg",
    "assets/exercises/low_to_high_cable_fly_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "incline_push_up",
@@ -951,7 +961,8 @@
   "localImages": [
    "assets/exercises/incline_push_up_0.jpg",
    "assets/exercises/incline_push_up_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "machine_shoulder_press",
@@ -1036,7 +1047,8 @@
   "localImages": [
    "assets/exercises/machine_shoulder_press_0.jpg",
    "assets/exercises/machine_shoulder_press_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "seated_dumbbell_shoulder_press",
@@ -1121,7 +1133,8 @@
   "localImages": [
    "assets/exercises/seated_dumbbell_shoulder_press_0.jpg",
    "assets/exercises/seated_dumbbell_shoulder_press_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "smith_machine_shoulder_press",
@@ -1205,7 +1218,8 @@
   "localImages": [
    "assets/exercises/smith_machine_shoulder_press_0.jpg",
    "assets/exercises/smith_machine_shoulder_press_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "dumbbell_lateral_raise",
@@ -1290,7 +1304,8 @@
   "localImages": [
    "assets/exercises/dumbbell_lateral_raise_0.jpg",
    "assets/exercises/dumbbell_lateral_raise_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "cable_lateral_raise",
@@ -1375,7 +1390,8 @@
   "localImages": [
    "assets/exercises/cable_lateral_raise_0.jpg",
    "assets/exercises/cable_lateral_raise_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "dumbbell_front_raise",
@@ -1457,7 +1473,8 @@
   "localImages": [
    "assets/exercises/dumbbell_front_raise_0.jpg",
    "assets/exercises/dumbbell_front_raise_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "triceps_rope_pushdown",
@@ -1540,7 +1557,8 @@
   "localImages": [
    "assets/exercises/triceps_rope_pushdown_0.jpg",
    "assets/exercises/triceps_rope_pushdown_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "triceps_bar_pushdown",
@@ -1621,7 +1639,8 @@
   "localImages": [
    "assets/exercises/triceps_bar_pushdown_0.jpg",
    "assets/exercises/triceps_bar_pushdown_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "overhead_cable_triceps_extension",
@@ -1702,7 +1721,8 @@
   "localImages": [
    "assets/exercises/overhead_cable_triceps_extension_0.jpg",
    "assets/exercises/overhead_cable_triceps_extension_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "seated_dumbbell_overhead_triceps_extension",
@@ -1783,7 +1803,8 @@
   "localImages": [
    "assets/exercises/seated_dumbbell_overhead_triceps_extension_0.jpg",
    "assets/exercises/seated_dumbbell_overhead_triceps_extension_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "smith_machine_close_grip_bench_press",
@@ -1869,7 +1890,8 @@
   "localImages": [
    "assets/exercises/smith_machine_close_grip_bench_press_0.jpg",
    "assets/exercises/smith_machine_close_grip_bench_press_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "lat_pulldown_wide",
@@ -1960,7 +1982,8 @@
   "localImages": [
    "assets/exercises/lat_pulldown_wide_0.jpg",
    "assets/exercises/lat_pulldown_wide_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "lat_pulldown_close_neutral",
@@ -2050,7 +2073,8 @@
   "localImages": [
    "assets/exercises/lat_pulldown_close_neutral_0.jpg",
    "assets/exercises/lat_pulldown_close_neutral_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "lat_pulldown_underhand",
@@ -2138,7 +2162,8 @@
   "localImages": [
    "assets/exercises/lat_pulldown_underhand_0.jpg",
    "assets/exercises/lat_pulldown_underhand_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "straight_arm_cable_pulldown",
@@ -2224,7 +2249,8 @@
   "localImages": [
    "assets/exercises/straight_arm_cable_pulldown_0.jpg",
    "assets/exercises/straight_arm_cable_pulldown_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "seated_cable_row",
@@ -2315,7 +2341,8 @@
   "localImages": [
    "assets/exercises/seated_cable_row_0.jpg",
    "assets/exercises/seated_cable_row_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "chest_supported_db_row",
@@ -2406,7 +2433,8 @@
   "localImages": [
    "assets/exercises/chest_supported_db_row_0.jpg",
    "assets/exercises/chest_supported_db_row_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "one_arm_db_row",
@@ -2493,7 +2521,8 @@
   "localImages": [
    "assets/exercises/one_arm_db_row_0.jpg",
    "assets/exercises/one_arm_db_row_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "smith_machine_bent_over_row",
@@ -2582,7 +2611,8 @@
   "localImages": [
    "assets/exercises/smith_machine_bent_over_row_0.jpg",
    "assets/exercises/smith_machine_bent_over_row_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "barbell_bent_over_row",
@@ -2673,7 +2703,8 @@
   "localImages": [
    "assets/exercises/barbell_bent_over_row_0.jpg",
    "assets/exercises/barbell_bent_over_row_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "cable_face_pull",
@@ -2757,7 +2788,8 @@
   "localImages": [
    "assets/exercises/cable_face_pull_0.jpg",
    "assets/exercises/cable_face_pull_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "incline_reverse_db_fly",
@@ -2841,7 +2873,8 @@
   "localImages": [
    "assets/exercises/incline_reverse_db_fly_0.jpg",
    "assets/exercises/incline_reverse_db_fly_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "cable_rear_delt_fly",
@@ -2925,7 +2958,8 @@
   "localImages": [
    "assets/exercises/cable_rear_delt_fly_0.jpg",
    "assets/exercises/cable_rear_delt_fly_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "db_bicep_curl",
@@ -3009,7 +3043,8 @@
   "localImages": [
    "assets/exercises/db_bicep_curl_0.jpg",
    "assets/exercises/db_bicep_curl_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "cable_bicep_curl",
@@ -3091,7 +3126,8 @@
   "localImages": [
    "assets/exercises/cable_bicep_curl_0.jpg",
    "assets/exercises/cable_bicep_curl_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "barbell_curl",
@@ -3174,7 +3210,8 @@
   "localImages": [
    "assets/exercises/barbell_curl_0.jpg",
    "assets/exercises/barbell_curl_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "db_hammer_curl",
@@ -3255,7 +3292,8 @@
   "localImages": [
    "assets/exercises/db_hammer_curl_0.jpg",
    "assets/exercises/db_hammer_curl_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "incline_db_curl",
@@ -3340,7 +3378,8 @@
   "localImages": [
    "assets/exercises/incline_db_curl_0.jpg",
    "assets/exercises/incline_db_curl_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "db_shrug",
@@ -3419,7 +3458,8 @@
   "localImages": [
    "assets/exercises/db_shrug_0.jpg",
    "assets/exercises/db_shrug_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "smith_machine_shrug",
@@ -3500,7 +3540,8 @@
   "localImages": [
    "assets/exercises/smith_machine_shrug_0.jpg",
    "assets/exercises/smith_machine_shrug_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "cable_pull_through",
@@ -3589,7 +3630,8 @@
   "localImages": [
    "assets/exercises/cable_pull_through_0.jpg",
    "assets/exercises/cable_pull_through_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "prone_superman_back_extension",
@@ -3668,7 +3710,8 @@
   "localImages": [
    "assets/exercises/prone_superman_back_extension_0.jpg",
    "assets/exercises/prone_superman_back_extension_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "leg_press",
@@ -3763,7 +3806,8 @@
   "localImages": [
    "assets/exercises/leg_press_0.jpg",
    "assets/exercises/leg_press_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "leg_extension",
@@ -3843,7 +3887,8 @@
   "localImages": [
    "assets/exercises/leg_extension_0.jpg",
    "assets/exercises/leg_extension_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "seated_leg_curl",
@@ -3927,7 +3972,8 @@
   "localImages": [
    "assets/exercises/seated_leg_curl_0.jpg",
    "assets/exercises/seated_leg_curl_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "lying_leg_curl",
@@ -4010,7 +4056,8 @@
   "localImages": [
    "assets/exercises/lying_leg_curl_0.jpg",
    "assets/exercises/lying_leg_curl_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "dumbbell_goblet_squat",
@@ -4099,7 +4146,8 @@
   "localImages": [
    "assets/exercises/dumbbell_goblet_squat_0.jpg",
    "assets/exercises/dumbbell_goblet_squat_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "goblet_box_squat",
@@ -4191,7 +4239,8 @@
   "localImages": [
    "assets/exercises/goblet_box_squat_0.jpg",
    "assets/exercises/goblet_box_squat_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "smith_machine_squat",
@@ -4282,7 +4331,8 @@
   "localImages": [
    "assets/exercises/smith_machine_squat_0.jpg",
    "assets/exercises/smith_machine_squat_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "supported_split_squat",
@@ -4365,7 +4415,8 @@
   "movementPattern": "lunge",
   "tracking": "weight_reps",
   "dumbbellCount": 1,
-  "localImages": []
+  "localImages": [],
+  "stackKg": []
  },
  {
   "id": "dumbbell_step_up",
@@ -4455,7 +4506,8 @@
   "localImages": [
    "assets/exercises/dumbbell_step_up_0.jpg",
    "assets/exercises/dumbbell_step_up_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "dumbbell_romanian_deadlift",
@@ -4544,7 +4596,8 @@
   "localImages": [
    "assets/exercises/dumbbell_romanian_deadlift_0.jpg",
    "assets/exercises/dumbbell_romanian_deadlift_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "smith_machine_hip_thrust",
@@ -4639,7 +4692,8 @@
   "localImages": [
    "assets/exercises/smith_machine_hip_thrust_0.jpg",
    "assets/exercises/smith_machine_hip_thrust_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "dumbbell_hip_thrust",
@@ -4726,7 +4780,8 @@
   "localImages": [
    "assets/exercises/dumbbell_hip_thrust_0.jpg",
    "assets/exercises/dumbbell_hip_thrust_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "glute_bridge",
@@ -4809,7 +4864,8 @@
   "localImages": [
    "assets/exercises/glute_bridge_0.jpg",
    "assets/exercises/glute_bridge_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "cable_glute_kickback",
@@ -4895,7 +4951,8 @@
   "localImages": [
    "assets/exercises/cable_glute_kickback_0.jpg",
    "assets/exercises/cable_glute_kickback_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "leg_press_calf_raise",
@@ -4977,7 +5034,8 @@
   "localImages": [
    "assets/exercises/leg_press_calf_raise_0.jpg",
    "assets/exercises/leg_press_calf_raise_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "smith_machine_calf_raise",
@@ -5058,7 +5116,8 @@
   "localImages": [
    "assets/exercises/smith_machine_calf_raise_0.jpg",
    "assets/exercises/smith_machine_calf_raise_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "dumbbell_standing_calf_raise",
@@ -5140,7 +5199,8 @@
   "localImages": [
    "assets/exercises/dumbbell_standing_calf_raise_0.jpg",
    "assets/exercises/dumbbell_standing_calf_raise_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "dead_bug",
@@ -5222,7 +5282,8 @@
   "localImages": [
    "assets/exercises/dead_bug_0.jpg",
    "assets/exercises/dead_bug_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "plank",
@@ -5302,7 +5363,8 @@
   "localImages": [
    "assets/exercises/plank_0.jpg",
    "assets/exercises/plank_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "incline_plank",
@@ -5372,7 +5434,8 @@
   "movementPattern": "core",
   "tracking": "time",
   "dumbbellCount": null,
-  "localImages": []
+  "localImages": [],
+  "stackKg": []
  },
  {
   "id": "side_plank",
@@ -5452,7 +5515,8 @@
   "localImages": [
    "assets/exercises/side_plank_0.jpg",
    "assets/exercises/side_plank_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "cable_crunch",
@@ -5535,7 +5599,8 @@
   "localImages": [
    "assets/exercises/cable_crunch_0.jpg",
    "assets/exercises/cable_crunch_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "pallof_press",
@@ -5620,7 +5685,8 @@
   "localImages": [
    "assets/exercises/pallof_press_0.jpg",
    "assets/exercises/pallof_press_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "cable_woodchop",
@@ -5704,7 +5770,8 @@
   "localImages": [
    "assets/exercises/cable_woodchop_0.jpg",
    "assets/exercises/cable_woodchop_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "bench_leg_raise",
@@ -5783,7 +5850,8 @@
   "localImages": [
    "assets/exercises/bench_leg_raise_0.jpg",
    "assets/exercises/bench_leg_raise_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "general_warmup_cardio",
@@ -5862,7 +5930,8 @@
   "localImages": [
    "assets/exercises/general_warmup_cardio_0.jpg",
    "assets/exercises/general_warmup_cardio_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "bike_steady_state",
@@ -5945,7 +6014,8 @@
   "localImages": [
    "assets/exercises/bike_steady_state_0.jpg",
    "assets/exercises/bike_steady_state_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "treadmill_incline_walk",
@@ -6027,7 +6097,8 @@
   "localImages": [
    "assets/exercises/treadmill_incline_walk_0.jpg",
    "assets/exercises/treadmill_incline_walk_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "treadmill_brisk_walk",
@@ -6106,7 +6177,8 @@
   "localImages": [
    "assets/exercises/treadmill_brisk_walk_0.jpg",
    "assets/exercises/treadmill_brisk_walk_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "bike_intervals",
@@ -6186,7 +6258,8 @@
   "localImages": [
    "assets/exercises/bike_intervals_0.jpg",
    "assets/exercises/bike_intervals_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "arm_circles",
@@ -6265,7 +6338,8 @@
   "localImages": [
    "assets/exercises/arm_circles_0.jpg",
    "assets/exercises/arm_circles_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "towel_shoulder_pass_through",
@@ -6345,7 +6419,8 @@
   "localImages": [
    "assets/exercises/towel_shoulder_pass_through_0.jpg",
    "assets/exercises/towel_shoulder_pass_through_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "scapular_wall_slides",
@@ -6419,7 +6494,8 @@
   "movementPattern": "mobility",
   "tracking": "reps",
   "dumbbellCount": null,
-  "localImages": []
+  "localImages": [],
+  "stackKg": []
  },
  {
   "id": "cat_cow",
@@ -6497,7 +6573,8 @@
   "localImages": [
    "assets/exercises/cat_cow_0.jpg",
    "assets/exercises/cat_cow_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "standing_hip_circles",
@@ -6576,7 +6653,8 @@
   "localImages": [
    "assets/exercises/standing_hip_circles_0.jpg",
    "assets/exercises/standing_hip_circles_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "leg_swings",
@@ -6656,7 +6734,8 @@
   "localImages": [
    "assets/exercises/leg_swings_0.jpg",
    "assets/exercises/leg_swings_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "bodyweight_box_squat",
@@ -6738,7 +6817,8 @@
   "localImages": [
    "assets/exercises/bodyweight_box_squat_0.jpg",
    "assets/exercises/bodyweight_box_squat_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "worlds_greatest_stretch",
@@ -6821,7 +6901,8 @@
   "localImages": [
    "assets/exercises/worlds_greatest_stretch_0.jpg",
    "assets/exercises/worlds_greatest_stretch_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "ankle_knee_to_wall",
@@ -6889,7 +6970,8 @@
   "movementPattern": "mobility",
   "tracking": "reps",
   "dumbbellCount": null,
-  "localImages": []
+  "localImages": [],
+  "stackKg": []
  },
  {
   "id": "chest_doorway_stretch",
@@ -6957,7 +7039,8 @@
   "movementPattern": "stretch",
   "tracking": "time",
   "dumbbellCount": null,
-  "localImages": []
+  "localImages": [],
+  "stackKg": []
  },
  {
   "id": "bench_lat_stretch",
@@ -7026,7 +7109,8 @@
   "movementPattern": "stretch",
   "tracking": "time",
   "dumbbellCount": null,
-  "localImages": []
+  "localImages": [],
+  "stackKg": []
  },
  {
   "id": "half_kneeling_hip_flexor_stretch",
@@ -7101,7 +7185,8 @@
   "localImages": [
    "assets/exercises/half_kneeling_hip_flexor_stretch_0.jpg",
    "assets/exercises/half_kneeling_hip_flexor_stretch_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "lying_hamstring_stretch_towel",
@@ -7175,7 +7260,8 @@
   "localImages": [
    "assets/exercises/lying_hamstring_stretch_towel_0.jpg",
    "assets/exercises/lying_hamstring_stretch_towel_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "bench_quad_stretch",
@@ -7249,7 +7335,8 @@
   "localImages": [
    "assets/exercises/bench_quad_stretch_0.jpg",
    "assets/exercises/bench_quad_stretch_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "calf_stretch_wall",
@@ -7320,7 +7407,8 @@
   "localImages": [
    "assets/exercises/calf_stretch_wall_0.jpg",
    "assets/exercises/calf_stretch_wall_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "figure_four_glute_stretch",
@@ -7395,7 +7483,8 @@
   "localImages": [
    "assets/exercises/figure_four_glute_stretch_0.jpg",
    "assets/exercises/figure_four_glute_stretch_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "childs_pose",
@@ -7469,7 +7558,8 @@
   "localImages": [
    "assets/exercises/childs_pose_0.jpg",
    "assets/exercises/childs_pose_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "machine_calf_raise",
@@ -7495,9 +7585,9 @@
   "loadType": "stack",
   "weightIncrementKg": 5,
   "startingWeightKg": {
-   "low": 30,
-   "high": 60,
-   "note": "This is the machine listed as the 'Ankle machine' at the UG gym: you sit with your legs out in front and push a footplate with the balls of your feet. Stack numbers differ between brands, so treat the number as a pin setting. Start where 15 slow, full-range reps feel steady."
+   "low": 25,
+   "high": 45,
+   "note": "The UG gym's calf press (the 'Ankle machine') is a Matrix pin-loaded calf press. Use the kg numbers on the right of each stack plate: 11, 18, 25, 32, 39, 45, 52 ... 134. Start where 15 slow, full-range reps feel steady."
   },
   "defaultSets": 3,
   "repRange": [
@@ -7507,11 +7597,11 @@
   "restSeconds": 60,
   "durationSeconds": null,
   "setup": [
-   "Adjust the seat so that with the balls of your feet on the footplate your legs are almost straight (a tiny bend in the knees, not locked).",
-   "Sit with your back and hips flat against the back pad and hold the handles.",
-   "Put only the balls of your feet on the bottom edge of the footplate, hip-width apart, toes pointing forward. Heels hang off.",
-   "Push the plate (or yourself, on machines where the seat slides back) out by pointing your toes, then let it come back slowly.",
-   "Wipe the footplate dry if it is sweaty."
+   "Sit on the seat with your back flat against the back pad.",
+   "Put the balls of your feet on the bottom edge of the footplate, hip-width apart, toes pointing forward. Heels hang off.",
+   "Pull the seat pin and slide the seat carriage until your knees are straight or only slightly bent, then let the pin click in.",
+   "Set the stack pin at your weight (kg numbers on the right of each plate) and hold the handles at the sides of the seat.",
+   "Press the footplate away by pointing your toes as far as you can, then let it come back slowly. Wipe the footplate dry if it is sweaty."
   ],
   "cues": [
    "Let your heels come back towards you for a deep stretch, pause 1-2 seconds",
@@ -7528,17 +7618,14 @@
    "Rolling onto the outside edges of the feet"
   ],
   "breathing": "Breathe out as you push, breathe in as it comes back. Keep breathing steadily for the whole set.",
-  "safety": "A very safe machine for a beginner. The main risk is a foot slipping off the footplate, so use dry shoes and keep the whole ball of each foot on the plate. Never lock the knees hard. Calves get very sore after the first sessions, so keep week 1 easy.",
+  "safety": "A very safe machine for a beginner. The main risk is a foot slipping off the footplate, so use dry shoes and keep the whole ball of each foot on the plate. Never lock the knees hard, and make sure the seat pin has clicked in before you load it. Calves get very sore after the first sessions, so keep week 1 easy.",
   "substitutions": [
    "leg_press_calf_raise",
    "smith_machine_calf_raise",
    "dumbbell_standing_calf_raise"
   ],
-  "freeExerciseDbId": "Calf_Press_On_The_Leg_Press_Machine",
-  "images": [
-   "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Calf_Press_On_The_Leg_Press_Machine/0.jpg",
-   "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Calf_Press_On_The_Leg_Press_Machine/1.jpg"
-  ],
+  "freeExerciseDbId": null,
+  "images": [],
   "video": {
    "url": "https://www.youtube.com/watch?v=KxEYX_cuesM",
    "title": "Leg Press Calves",
@@ -7553,8 +7640,28 @@
   "tracking": "weight_reps",
   "dumbbellCount": null,
   "localImages": [
-   "assets/exercises/machine_calf_raise_0.jpg",
-   "assets/exercises/machine_calf_raise_1.jpg"
+   "assets/exercises/machine_calf_raise_0.jpg"
+  ],
+  "stackKg": [
+   11,
+   18,
+   25,
+   32,
+   39,
+   45,
+   52,
+   59,
+   66,
+   73,
+   79,
+   86,
+   93,
+   100,
+   107,
+   113,
+   120,
+   127,
+   134
   ]
  },
  {
@@ -7647,7 +7754,8 @@
   "localImages": [
    "assets/exercises/barbell_romanian_deadlift_0.jpg",
    "assets/exercises/barbell_romanian_deadlift_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "bodyweight_good_morning",
@@ -7725,7 +7833,8 @@
   "localImages": [
    "assets/exercises/bodyweight_good_morning_0.jpg",
    "assets/exercises/bodyweight_good_morning_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "scapular_pulldown",
@@ -7807,7 +7916,8 @@
   "localImages": [
    "assets/exercises/scapular_pulldown_0.jpg",
    "assets/exercises/scapular_pulldown_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "seated_dumbbell_lateral_raise",
@@ -7885,7 +7995,8 @@
   "localImages": [
    "assets/exercises/seated_dumbbell_lateral_raise_0.jpg",
    "assets/exercises/seated_dumbbell_lateral_raise_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "head_supported_db_rear_delt_raise",
@@ -7963,7 +8074,8 @@
   "localImages": [
    "assets/exercises/head_supported_db_rear_delt_raise_0.jpg",
    "assets/exercises/head_supported_db_rear_delt_raise_1.jpg"
-  ]
+  ],
+  "stackKg": []
  },
  {
   "id": "diverging_lat_pulldown",
@@ -8036,7 +8148,8 @@
   "movementPattern": "vertical_pull",
   "tracking": "weight_reps",
   "dumbbellCount": null,
-  "localImages": []
+  "localImages": [],
+  "stackKg": []
  },
  {
   "id": "barbell_back_squat",
@@ -8122,6 +8235,7 @@
   "localImages": [
    "assets/exercises/barbell_back_squat_0.jpg",
    "assets/exercises/barbell_back_squat_1.jpg"
-  ]
+  ],
+  "stackKg": []
  }
 ]

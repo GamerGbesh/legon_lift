@@ -22,11 +22,26 @@ const double loadEpsilon = 1e-6;
 const double _defaultDumbbellStepKg = 2;
 const double _defaultDumbbellMaxKg = 40;
 
-/// Load step for [ex] (SPEC 6.1): the user's per-exercise setting, then the program item, then
-/// the exercise, then 2.5 kg.
+/// Load step for [ex] (SPEC 6.1): the user's per-exercise setting, then the smallest gap of a
+/// known weight stack, then the program item, then the exercise, then 2.5 kg.
 double increment(Exercise ex, ProgramItem? item, ExercisePrefs? prefs) {
-  final step = prefs?.incrementKg ?? item?.weightIncrementKg ?? ex.weightIncrementKg;
+  final step = prefs?.incrementKg ?? _stackGap(ex) ?? item?.weightIncrementKg ?? ex.weightIncrementKg;
   return step == null || step <= 0 ? 2.5 : step;
+}
+
+/// Whether [ex] uses its printed stack numbers (a known stack and no per-exercise step override).
+bool usesStackNumbers(Exercise ex, ExercisePrefs? prefs) =>
+    ex.stackKg.isNotEmpty && prefs?.incrementKg == null && (ex.loadType == LoadType.stack || ex.loadType == LoadType.cable);
+
+/// Smallest gap between neighbouring stack numbers, or null without a known stack.
+double? _stackGap(Exercise ex) {
+  final loads = _sortedDistinct(ex.stackKg);
+  if (loads.length < 2) return null;
+  var gap = double.infinity;
+  for (var i = 1; i < loads.length; i++) {
+    gap = gap < loads[i] - loads[i - 1] ? gap : loads[i] - loads[i - 1];
+  }
+  return gap;
 }
 
 /// Every load the user can set for [ex] with the equipment [eq], ascending and distinct.
@@ -50,9 +65,23 @@ List<double> availableLoads(Exercise ex, EquipmentProfile eq, ExercisePrefs? pre
     case LoadType.plateLoaded:
       return _barLoads(0, eq.platesKg);
     case LoadType.stack || LoadType.cable:
+      if (usesStackNumbers(ex, prefs)) return _sortedDistinct(ex.stackKg.where((w) => w > 0));
       final step = increment(ex, null, prefs);
       return [for (var k = 1; k <= maxStackSteps; k++) _clean(k * step)];
   }
+}
+
+/// The load one stepper press away from [from] in the direction of [to] (the stepper's raw
+/// `from ± step`). On a known weight stack this is the next printed number, so uneven gaps
+/// (11, 18, 25 ... 45, 52) are never skipped or missed; otherwise [to] is returned unchanged.
+double stepLoad(double from, double to, Exercise ex, EquipmentProfile eq, ExercisePrefs? prefs) {
+  if (!usesStackNumbers(ex, prefs) || (to - from).abs() < loadEpsilon) return to;
+  final loads = availableLoads(ex, eq, prefs);
+  if (to > from) return ceilAboveLoad(from, loads);
+  for (final l in loads.reversed) {
+    if (l < from - loadEpsilon) return l;
+  }
+  return from;
 }
 
 /// Nearest available load to [kg] (ties -> the lower load).

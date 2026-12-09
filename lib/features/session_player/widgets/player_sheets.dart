@@ -84,7 +84,7 @@ class _EditSetSheetState extends State<_EditSetSheet> {
               step: c.weightStep(ex),
               unit: 'kg',
               decimals: 2,
-              onChanged: (v) => setState(() => _kg = v),
+              onChanged: (v) => setState(() => _kg = c.stepWeight(ex, _kg, v)),
             ),
             const SizedBox(height: Space.m),
           ],

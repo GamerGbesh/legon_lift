@@ -473,6 +473,10 @@ class SessionPlayerController extends ChangeNotifier {
     return weightStep(row.exercise, item: stop == null || m < 0 ? null : _itemFor(stop, m));
   }
 
+  /// Where a weight stepper press from [from] lands (raw `from ± step` in [to]): the next printed
+  /// number on a known weight stack, else [to].
+  double stepWeight(Exercise ex, double from, double to) => stepLoad(from, to, ex, equipment, prefsFor(ex.id));
+
   /// Stepper step for [ex]'s weight (the rounding step of its load type, SPEC 6.1).
   double weightStep(Exercise ex, {ProgramItem? item}) {
     switch (ex.loadType) {

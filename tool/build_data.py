@@ -236,7 +236,12 @@ def build_exercises():
         rec["movementPattern"] = pattern
         rec["tracking"] = tracking
         rec["dumbbellCount"] = DUMBBELL_COUNT.get(eid) if e["loadType"] == "dumbbell" else None
-        rec["localImages"] = [f"assets/exercises/{eid}_{i}.jpg" for i in range(len(e["images"]))]
+        # `_ownPhotos`: photos taken at the user's gym, stored by hand as assets/exercises/<id>_<n>.jpg
+        # (no remote original, so fetch_images.py leaves them alone).
+        n_photos = e.get("_ownPhotos") or len(e["images"])
+        rec["localImages"] = [f"assets/exercises/{eid}_{i}.jpg" for i in range(n_photos)]
+        # `_stackKg`: the kg numbers printed on the gym's weight stack (pin positions).
+        rec["stackKg"] = e.get("_stackKg", [])
         out.append(rec)
     return out
 

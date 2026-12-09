@@ -140,4 +140,33 @@ void main() {
       expect(roundToAvailable(12.5, ex('incline_dumbbell_press'), eq, null), 10);
     });
   });
+
+  group('known weight stack (seated calf press)', () {
+    final calf = ex('machine_calf_raise');
+
+    test('loads are the printed pin numbers', () {
+      final loads = availableLoads(calf, gymEq, null);
+      expect(loads.take(4), [11, 18, 25, 32]);
+      expect(loads.last, 134);
+      expect(roundToAvailable(30, calf, gymEq, null), 32);
+      expect(roundDown(30, calf, gymEq, null), 25);
+      expect(nextUp(45, calf, gymEq, null), 52);
+    });
+
+    test('step is the smallest gap; a per-exercise step overrides the stack', () {
+      expect(increment(calf, null, null), 6);
+      const prefs = ExercisePrefs(exerciseId: 'machine_calf_raise', incrementKg: 5);
+      expect(availableLoads(calf, gymEq, prefs).take(3), [5, 10, 15]);
+      expect(stepLoad(10, 15, calf, gymEq, prefs), 15);
+    });
+
+    test('stepper presses land on the next pin', () {
+      expect(stepLoad(73, 79, calf, gymEq, null), 79);
+      expect(stepLoad(79, 85, calf, gymEq, null), 86);
+      expect(stepLoad(45, 39, calf, gymEq, null), 39);
+      expect(stepLoad(40, 34, calf, gymEq, null), 39);
+      expect(stepLoad(11, 5, calf, gymEq, null), 11);
+      expect(stepLoad(134, 140, calf, gymEq, null), 134);
+    });
+  });
 }
