@@ -145,8 +145,7 @@ def check_exercises(exs, require_images):
         v = e["video"]
         if v is not None and not (isinstance(v, dict) and str(v.get("url", "")).startswith("https://www.youtube.com/")):
             err(f"{eid}: bad video")
-        own_photos = not e["images"] and e["freeExerciseDbId"] is None
-        if len(e["images"]) != len(e["localImages"]) and not own_photos:
+        if len(e["images"]) != len(e["localImages"]):
             err(f"{eid}: images/localImages length mismatch")
         stack = e["stackKg"]
         if stack:

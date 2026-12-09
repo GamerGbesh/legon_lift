@@ -7624,8 +7624,11 @@
    "smith_machine_calf_raise",
    "dumbbell_standing_calf_raise"
   ],
-  "freeExerciseDbId": null,
-  "images": [],
+  "freeExerciseDbId": "Calf_Press",
+  "images": [
+   "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Calf_Press/0.jpg",
+   "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Calf_Press/1.jpg"
+  ],
   "video": {
    "url": "https://www.youtube.com/watch?v=KxEYX_cuesM",
    "title": "Leg Press Calves",
@@ -7640,7 +7643,8 @@
   "tracking": "weight_reps",
   "dumbbellCount": null,
   "localImages": [
-   "assets/exercises/machine_calf_raise_0.jpg"
+   "assets/exercises/machine_calf_raise_0.jpg",
+   "assets/exercises/machine_calf_raise_1.jpg"
   ],
   "stackKg": [
    11,
